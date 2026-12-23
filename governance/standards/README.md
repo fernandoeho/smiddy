@@ -1,6 +1,6 @@
 # Standards
 
-Coding standards live as individual files in `.smiddy/standards/<category>/`. Use `.smiddy/standards/index.yml` to find standards by category without loading every file.
+Coding standards live as individual files in `.smiddy/governance/standards/<category>/`. Use `.smiddy/governance/standards/index.yml` to find standards by category without loading every file.
 
 The AI agent reads `index.yml` before Phase 02 (Design) and Phase 03 (Build) to identify which standard files are relevant to the current work.
 
@@ -16,8 +16,8 @@ Standards are created in two ways:
 To add one manually:
 
 1. Choose or create a category folder: `api/`, `database/`, `testing/`, `error-handling/`, `frontend/`, `validation/`, `logging/`, or any other area
-2. Create `.smiddy/standards/<category>/<standard-name>.md` using the format below
-3. Add an entry to `.smiddy/standards/index.yml`
+2. Create `.smiddy/governance/standards/<category>/<standard-name>.md` using the format below
+3. Add an entry to `.smiddy/governance/standards/index.yml`
 
 When a standard is retired, do not delete the file — add `retired: true` to its index entry and leave the file in place.
 
@@ -59,9 +59,3 @@ Standards are read by AI agents during Phases 02 and 03. Every word costs tokens
 - **Code examples over prose.** Show the pattern; don't describe it.
 - **One concept per file.** Do not combine unrelated patterns.
 - **Short Why sections.** One paragraph maximum.
-
----
-
-## Example
-
-See `api/response-envelope.md` for a worked example of the format.

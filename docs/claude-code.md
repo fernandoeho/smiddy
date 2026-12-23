@@ -42,6 +42,15 @@ Claude Code reads `.claude/CLAUDE.md` automatically at startup, which loads the 
 
 ---
 
+## Fixing a Bug
+
+```
+Read .smiddy/prompts/workflows/bug-fix.md and follow its instructions.
+The bug is: [what happens, what should happen, how to trigger it]
+```
+
+---
+
 ## Running a Phase
 
 Paste the phase prompt into the session, preceded by the active spec path. Example for Phase 01:
@@ -102,7 +111,8 @@ Do not advance past a phase until its Definition of Done is complete.
 ## Resuming Mid-Pipeline
 
 ```
-We completed Phase 03. Resume from Phase 04 using spec: .smiddy/specs/yyyy-mm-dd-my-feature/yyyy-mm-dd-my-feature.md
+Read .smiddy/prompts/setup/resume.md and follow its instructions.
+Spec: .smiddy/specs/yyyy-mm-dd-my-feature/yyyy-mm-dd-my-feature.md
 ```
 
 ---

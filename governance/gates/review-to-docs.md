@@ -1,14 +1,15 @@
 # Gate: Review → Docs
 
 **When to check:** At the start of Phase 05, before writing any documentation.
-**How to check:** Locate the Phase 04 review report and verify each item below.
+**How to check:** Open `review.md` in the spec folder and verify each item below.
+**Automated part:** run `python .smiddy/tools/gates/check_gate.py <spec-folder>` first. It checks structure, status and placeholders. Judge the remaining items yourself; a passing script is not a passing gate. Without Python, check every item by hand.
 **On failure:** Stop. List every failing item. Ask the user to complete Phase 04 before Phase 05 proceeds.
 
 ---
 
 ## 1. Artifact
 
-- [ ] A written review report exists for this feature (inline in the conversation or saved to the spec)
+- [ ] `review.md` exists in the spec folder, with one value on its `**Decision:**` line
 - [ ] Spec status is `Approved` — not `Draft`, `In Review`, or missing
 
 ---

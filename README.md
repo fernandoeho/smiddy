@@ -19,11 +19,11 @@ cd smiddy
 | Flag | Description |
 |---|---|
 | `--claude` | Install only the Claude Code adapter (`.claude/CLAUDE.md`) |
-| `--copilot` | Install only the GitHub Copilot adapter (`.copilot/instructions.md`) |
+| `--copilot` | Install only the GitHub Copilot adapter (`.github/copilot-instructions.md`) |
 | `--all` | Install both adapters (default) |
 | `--force` | Overwrite existing files |
 
-Existing files are skipped by default. Use `--force` to overwrite.
+Existing files are skipped by default. Use `--force` to overwrite. `--force` also resets files you have filled in, such as `.smiddy/context/` and the governance indexes, so commit them first.
 
 ---
 
@@ -45,12 +45,34 @@ Existing files are skipped by default. Use `--force` to overwrite.
 | 01 Requirements | `.smiddy/prompts/phases/01-requirements.md` | Acceptance criteria, constraints — driven by the Product Owner agent |
 | 02 Design | `.smiddy/prompts/phases/02-design.md` | Architecture decisions, interfaces — driven by the Architect agent |
 | 03 Build | `.smiddy/prompts/phases/03-build.md` | Production code and tests — driven by the Developer agent |
-| 04 Review | `.smiddy/prompts/phases/04-review.md` | Review report — driven by the Reviewer agent |
+| 04 Review | `.smiddy/prompts/phases/04-review.md` | `review.md` in the spec folder — driven by the Reviewer agent |
 | 05 Docs | `.smiddy/prompts/phases/05-docs.md` | Documentation |
 
 Phases are sequential. Each phase begins with a **gate check** — a quality checklist that must pass before work starts. A failing gate blocks the phase and reports exactly what is missing. Gates are defined in `.smiddy/governance/gates/`.
 
 Phase 01 creates a `.pipeline-state.yml` alongside the spec. Every subsequent phase updates it on entry, gate result, and completion. If a session ends mid-phase, use `.smiddy/prompts/setup/resume.md` to re-enter the pipeline at the correct point without losing progress.
+
+### Checking gates automatically
+
+```bash
+python .smiddy/tools/gates/check_gate.py .smiddy/specs/<yyyy-mm-dd>-<feature-name>
+```
+
+The script reads `.pipeline-state.yml`, picks the gate for the current phase and checks what can be checked without judgement: required sections, spec status, leftover placeholders, the review decision and the state file itself. It needs Python 3.10+ and no packages. It exits with `0` (pass), `1` (fail) or `2` (could not run); `--json` prints the result for other tools. Whether a criterion is testable or a design is sound is still up to the assistant and you.
+
+### Guardrails
+
+`.smiddy/prompts/shared/guardrails.md` lists what the assistant must get your approval for, such as pushing, deploying, or deleting files it did not create. For risky work, start your request with `READ-ONLY FIRST`: the assistant then only shows its plan until you reply `WRITE APPROVED`.
+
+These are instructions, not a technical lock. Keep using branch protection and your tool's own permission settings.
+
+### Fixing bugs
+
+`.smiddy/prompts/workflows/bug-fix.md` is a shorter path: reproduce, write a failing regression test, fix, review, document. It skips the Design phase and uses `.smiddy/specs/_template-bug-fix.md`.
+
+### Using a knowledge base (optional)
+
+If your team keeps decisions in a knowledge base that your assistant can reach over MCP, such as BrainHub, turn it on in `.smiddy/context/knowledge-base.md`. Requirements and Design then search it first, and Docs proposes new notes for human review. It is off by default, and the pipeline works the same without it.
 
 ---
 
@@ -85,7 +107,7 @@ Smiddy includes an optional Python utility to estimate the token footprint of Sm
 Run:
 
 ```bash
-python .smiddy/tools/token_report.py
+python .smiddy/tools/tokens/token_report.py
 ```
 
 This generates:
@@ -96,11 +118,16 @@ This generates:
 
 The report groups estimated token usage by context, governance, prompts, specs, docs, and other Smiddy artifacts.
 
+Options: `--top <n>` (how many of the largest files to list), `--no-write` (print only) and `--root <path>` (measure another project).
+
 This is useful before implementing compression or context optimization.
 
 > **Note:** This is estimated usage, not exact provider billing.
+
 ---
 
 ## Contributing
 
-Prompts live in `.smiddy/prompts/`. Keep them tool-agnostic — no tool-specific syntax. Tool-specific invocation guides belong in `.smiddy/docs/`; adapter behavior files belong in `.claude/CLAUDE.md` or `.copilot/instructions.md`.
+Prompts live in `.smiddy/prompts/`. Keep them tool-agnostic — no tool-specific syntax. Tool-specific invocation guides belong in `.smiddy/docs/`; adapter behavior files belong in `.claude/CLAUDE.md` or `.github/copilot-instructions.md`.
+
+Run the tests with `python -m unittest discover -s tests`. They need Bash and Python 3.10+, and no packages.

@@ -9,6 +9,8 @@
 - `.smiddy/governance/decisions/index.yml` — index of standing architectural decisions
 - `.smiddy/governance/standards/index.yml` — project coding standards (if populated)
 
+**Optional:** if `.smiddy/context/knowledge-base.md` says `Enabled: yes`, follow `.smiddy/prompts/shared/knowledge-base.md`.
+
 ---
 
 ## Gate Check
