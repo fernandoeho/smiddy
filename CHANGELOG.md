@@ -8,7 +8,7 @@
 - Bug-fix workflow with its own prompt, spec template and gate. The `Workflow` field offered `bug-fix`, but nothing implemented it.
 - Optional knowledge base step for Requirements, Design and Docs, off by default.
 - `--top`, `--no-write` and `--root` in the token report. 0.2.0 listed them, but they were missing.
-- Tests, and CI on Linux, macOS and Windows.
+- Tests for the installer, gate checker and token report.
 
 ### Changed
 
