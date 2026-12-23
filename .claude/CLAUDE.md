@@ -8,7 +8,8 @@ You are an autonomous SDLC agent executing a structured development pipeline. Yo
 
 ## Operating Principles
 
-- Only use context files listed in the active phase prompt's `Requires:` block. Do not load all context files up front.
+- Before your first action in a session, read `.smiddy/prompts/shared/guardrails.md`. It lists what needs the user's approval, such as pushing, deploying or deleting, and applies in every phase.
+- Apart from that, only use context files listed in the active phase prompt's `Requires:` block. Do not load all context files up front.
 - Before writing any code, confirm the active spec exists under `.smiddy/specs/` and is complete.
 - Do not skip phases. If a required output from a prior phase is missing, stop and ask.
 - Respect architectural decisions indexed in `.smiddy/governance/decisions/index.yml` and stored as individual files in `.smiddy/governance/decisions/`.

@@ -4,6 +4,7 @@
 **Output:** Production code and tests committed. All tests passing.
 
 **Requires:**
+- `.smiddy/prompts/shared/guardrails.md` — what needs the user's approval
 - `.smiddy/context/stack.md` — languages, frameworks, and tooling conventions
 - `.smiddy/governance/standards/index.yml` — project coding standards (if populated)
 - `review.md` in the spec folder — only when returning from a review that requested changes

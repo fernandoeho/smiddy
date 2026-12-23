@@ -60,6 +60,12 @@ python .smiddy/tools/gates/check_gate.py .smiddy/specs/<yyyy-mm-dd>-<feature-nam
 
 The script reads `.pipeline-state.yml`, picks the gate for the current phase and checks what can be checked without judgement: required sections, spec status, leftover placeholders, the review decision and the state file itself. It needs Python 3.10+ and no packages. It exits with `0` (pass), `1` (fail) or `2` (could not run); `--json` prints the result for other tools. Whether a criterion is testable or a design is sound is still up to the assistant and you.
 
+### Guardrails
+
+`.smiddy/prompts/shared/guardrails.md` lists what the assistant must get your approval for, such as pushing, deploying, or deleting files it did not create. For risky work, start your request with `READ-ONLY FIRST`: the assistant then only shows its plan until you reply `WRITE APPROVED`.
+
+These are instructions, not a technical lock. Keep using branch protection and your tool's own permission settings.
+
 ### Fixing bugs
 
 `.smiddy/prompts/workflows/bug-fix.md` is a shorter path: reproduce, write a failing regression test, fix, review, document. It skips the Design phase and uses `.smiddy/specs/_template-bug-fix.md`.

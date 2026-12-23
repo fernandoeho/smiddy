@@ -6,6 +6,7 @@
 
 - Gate checker, `.smiddy/tools/gates/check_gate.py`, for the mechanical part of each gate and for the pipeline state file.
 - Bug-fix workflow with its own prompt, spec template and gate. The `Workflow` field offered `bug-fix`, but nothing implemented it.
+- Guardrails, `.smiddy/prompts/shared/guardrails.md`: what an assistant must ask about first, and an optional read-only start.
 - Optional knowledge base step for Requirements, Design and Docs, off by default.
 - `--top`, `--no-write` and `--root` in the token report. 0.2.0 listed them, but they were missing.
 - Tests for the installer, gate checker and token report.
