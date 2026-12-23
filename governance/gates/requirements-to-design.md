@@ -2,6 +2,7 @@
 
 **When to check:** At the start of Phase 02, before any design work begins.
 **How to check:** Open the active spec and verify each item below.
+**Automated part:** run `python .smiddy/tools/gates/check_gate.py <spec-folder>` first. It checks structure, status and placeholders. Judge the remaining items yourself; a passing script is not a passing gate. Without Python, check every item by hand.
 **On failure:** Stop. List every failing item. Ask the user to address them before Phase 02 proceeds.
 
 ---

@@ -10,24 +10,30 @@ Use this prompt to re-enter a pipeline that was interrupted — by a token reset
 
 If the user provides a spec path, use it directly.
 
-Otherwise, scan `.smiddy/specs/` for folders containing a `.pipeline-state.yml` file where `pipeline.current_phase_name` is not `docs` with status `done`. List any matches and ask the user which one to resume.
+Otherwise, scan `.smiddy/specs/` for folders with a `.pipeline-state.yml` in which `phases.docs.status` is not `done`. List any matches and ask the user which one to resume.
 
 ### Step 2 — Read the state file
 
 Open `.pipeline-state.yml` in the spec folder. Note:
-- `pipeline.current_phase` — the phase number to resume
-- `pipeline.current_phase_name` — the phase name
-- The `status` of the current phase: `in_progress` or `blocked`
+- `workflow`: if it is `bug-fix`, also read `.smiddy/prompts/workflows/bug-fix.md`. If the field is missing, treat it as `new-feature`
+- `pipeline.current_phase` and `pipeline.current_phase_name`: the phase to resume
+- The `status` of every phase
+
+If Python is available, run `python .smiddy/tools/gates/check_gate.py <spec-folder>`. If it reports a `state:` failure, show it to the user and agree on a fix before continuing.
 
 ### Step 3 — Re-enter the correct phase
 
-Load the phase prompt at `.smiddy/prompts/phases/0<N>-<phase-name>.md`.
+Take the first row that matches:
 
-**If status is `in_progress`:**
-Re-enter the phase from the beginning. Phases are designed to be idempotent — re-reading context, re-checking completed work, and continuing from where the spec left off is safe. Do not repeat work already reflected in the spec; pick up from the first incomplete step.
+| State | What to do |
+|---|---|
+| `phases.review.status` is `blocked` and the current phase is `build` | The review requested changes. Run Phase 03 as rework: resolve the Blocking Issues in `review.md`, without starting over |
+| Any other phase is `blocked` | Its output did not pass the next gate. Go back to that phase's prompt, complete the missing items, set its status to `done`, then run the gate again |
+| The current phase is `pending` | The previous phase finished and this one never started. Load its prompt and start at its Gate Check |
+| The current phase is `in_progress` | Load its prompt and continue from the first incomplete step. Do not repeat work already reflected in the spec or the code |
+| The current phase is `done` and it is not `docs` | The session ended before the state advanced. Confirm the phase's Definition of Done, advance to the next phase, and start at its Gate Check |
 
-**If status is `blocked`:**
-Re-run the gate for this phase first. If the gate now passes, update the state file (`status: in_progress`, `gate_passed: true`) and proceed. If the gate still fails, report what remains unresolved and stop.
+Phase prompts are at `.smiddy/prompts/phases/0<N>-<phase-name>.md`.
 
 ### Step 4 — Continue normally
 

@@ -30,8 +30,15 @@ At the end of each phase, write a brief summary of outputs produced before proce
 | `01-requirements.md` | User stories, acceptance criteria, constraints list |
 | `02-design.md` | Component diagram, interface contracts, data models |
 | `03-build.md` | Production code and tests |
-| `04-review.md` | Review comments, issue list, approval decision |
+| `04-review.md` | `review.md` in the spec folder: issue list, approval decision |
 | `05-docs.md` | Docstrings, README sections, changelog entry |
+
+## Workflows
+
+The spec's `Workflow` field selects the path:
+
+- `new-feature`: phases 01 to 05 in order.
+- `bug-fix`: read `.smiddy/prompts/workflows/bug-fix.md` first. It skips Phase 02 and requires a failing regression test before the fix.
 
 ## Agent Personas
 
@@ -51,4 +58,4 @@ When asked to adopt a specific role, load the relevant persona file before respo
 
 ## Workflow Integration
 
-Developers drive the pipeline manually in VS Code. Reference the documentation at `smiddy/docs/copilot.md` for step-by-step invocation patterns and examples.
+Developers drive the pipeline manually in VS Code. Reference the documentation at `.smiddy/docs/copilot.md` for step-by-step invocation patterns and examples.

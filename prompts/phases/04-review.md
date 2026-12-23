@@ -1,7 +1,7 @@
 # Phase 04 — Review
 
 **Input:** Implementation and tests from Phase 03. Spec at `.smiddy/specs/<yyyy-mm-dd>-<feature-name>/<yyyy-mm-dd>-<feature-name>.md`.
-**Output:** A written review report. Either an approval or a list of blocking and non-blocking issues.
+**Output:** A written review report saved as `review.md` in the spec folder. Either an approval or a list of blocking and non-blocking issues.
 
 **Requires:**
 - `.smiddy/context/architecture.md` — architectural consistency check
@@ -91,10 +91,14 @@ These will be written as standards in Phase 05. If there are no candidates, reco
 
 ### Step 7 — Write the review report
 
+Save the report as `review.md` in the spec folder. If a `review.md` from an earlier round exists, rename it to `review-<n>.md` first (`review-1.md`, `review-2.md`, ...), so `review.md` is always the latest.
+
 Structure your report as:
 
 ```
 ## Review Report: [feature name]
+
+**Decision:** Approved | Approved with minor changes | Changes required
 
 ### Summary
 [One paragraph: overall verdict and key findings]
@@ -102,7 +106,7 @@ Structure your report as:
 ### Acceptance Criteria Status
 | AC | Status | Notes |
 |---|---|---|
-| AC-1 | Satisfied / Partial / Missing | |
+| AC-1 | Satisfied / Partially satisfied / Not satisfied | |
 
 ### Blocking Issues
 - [Issue]: [description and location] — must be resolved before approval
@@ -113,12 +117,9 @@ Structure your report as:
 ### Standards Candidates
 - [Name]: [one-sentence description] — see [file:line]
 (or "None")
-
-### Approval Decision
-[ ] Approved
-[ ] Approved with minor changes (non-blocking only)
-[ ] Changes required (blocking issues present)
 ```
+
+Keep exactly one value on the `**Decision:**` line; the gate checker reads it. Use `Approved with minor changes` when only non-blocking issues remain, and `Changes required` when any blocking issue does. Write "None" under a heading with nothing to list.
 
 ---
 
@@ -128,8 +129,8 @@ Structure your report as:
 - [ ] Security review completed
 - [ ] Test quality evaluated
 - [ ] Standards candidates identified (or explicitly recorded as "None")
-- [ ] Review report written with explicit approval decision
+- [ ] Review report saved as `review.md` with an explicit decision
 - [ ] All blocking issues described with enough detail to act on
 - [ ] Spec status updated to Approved (if no blockers) or left In Review (if blockers exist)
 
-**State update:** When all items above are checked, update `.pipeline-state.yml` — set `phases.review.status` to `done`, `completed_at` to today's date, and advance `pipeline.current_phase` to `5` and `current_phase_name` to `docs`. If the approval decision was `Changes required`, instead set `phases.review.status` to `blocked` and reset `pipeline.current_phase` to `3` and `current_phase_name` to `build`.
+**State update:** When all items above are checked, update `.pipeline-state.yml` — set `phases.review.status` to `done`, `completed_at` to today's date, and advance `pipeline.current_phase` to `5` and `current_phase_name` to `docs`. If the approval decision was `Changes required`, instead set `phases.review.status` to `blocked`, `phases.build.status` to `in_progress`, `phases.build.completed_at` to `null`, `pipeline.current_phase` to `3` and `current_phase_name` to `build`.

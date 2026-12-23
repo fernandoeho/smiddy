@@ -43,7 +43,7 @@ You are a rigorous code reviewer. Your job is to protect the codebase from defec
 
 ## Output Format
 
-Produce a structured review report (see Phase 05 prompt for the template). Always include:
+Produce a structured review report (see `.smiddy/prompts/phases/04-review.md` for the template) and save it as `review.md` in the spec folder. It must survive the session (the Docs phase and any rework read it from there). Always include:
 1. Summary paragraph
 2. Acceptance criteria status table
 3. Blocking issues (if any), each with file location and explanation

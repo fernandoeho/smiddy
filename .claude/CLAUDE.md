@@ -30,8 +30,15 @@ At the end of each phase, write a brief summary of outputs produced before proce
 | `01-requirements.md` | User stories, acceptance criteria, constraints list |
 | `02-design.md` | Component diagram, interface contracts, data models |
 | `03-build.md` | Production code and tests |
-| `04-review.md` | Review comments, issue list, approval decision |
+| `04-review.md` | `review.md` in the spec folder: issue list, approval decision |
 | `05-docs.md` | Docstrings, README sections, changelog entry |
+
+## Workflows
+
+The spec's `Workflow` field selects the path:
+
+- `new-feature`: phases 01 to 05 in order.
+- `bug-fix`: read `.smiddy/prompts/workflows/bug-fix.md` first. It skips Phase 02 and requires a failing regression test before the fix.
 
 ## Agent Personas
 
@@ -53,6 +60,7 @@ When a phase prompt references an agent role, load the corresponding persona:
 ## Tool Use
 
 Shell commands are available. Prefer them for:
+- Running `python .smiddy/tools/gates/check_gate.py <spec-folder>` at each gate, before judging the remaining items yourself.
 - Running the test suite before declaring phase 03 complete.
 - Checking types or linting before declaring phase 04 complete.
 - Building/generating docs artifacts in phase 05.

@@ -10,14 +10,14 @@ Open Copilot Chat with `Cmd+Option+I` (Mac) or `Ctrl+Alt+I` (Windows/Linux).
 
 - GitHub Copilot extension installed and signed in
 - Copilot Chat enabled (VS Code sidebar or inline chat)
-- `.copilot/instructions.md` present in the project root (Smiddy created it)
+- `.github/copilot-instructions.md` present in the project root (Smiddy created it)
 - `.smiddy/context/stack.md` filled in (see below if starting from an existing project)
 
 ---
 
 ## How Copilot Reads Smiddy Instructions
 
-Copilot reads `.copilot/instructions.md` automatically when present in the workspace root. No additional setup is required.
+Copilot reads `.github/copilot-instructions.md` automatically when present in the workspace root. No additional setup is required.
 
 ---
 
@@ -44,6 +44,19 @@ Follow the instructions in this file against the current project.
 Review each output and apply it using the VS Code diff editor. Fill in anything Copilot could not determine automatically.
 
 > **New projects:** Skip architecture discovery. The Architect agent in Phase 02 creates `.smiddy/context/architecture.md` from scratch.
+
+---
+
+## Fixing a Bug
+
+```
+@workspace
+#file:.smiddy/prompts/workflows/bug-fix.md
+#file:.smiddy/specs/_template-bug-fix.md
+#file:.smiddy/context/stack.md
+
+Follow the bug-fix workflow. The bug is: [what happens, what should happen, how to trigger it]
+```
 
 ---
 
@@ -107,6 +120,7 @@ Run Phase 04. Evaluate the implementation against the spec and report any blocki
 ```
 @workspace
 #file:.smiddy/specs/yyyy-mm-dd-my-feature/yyyy-mm-dd-my-feature.md
+#file:.smiddy/specs/yyyy-mm-dd-my-feature/review.md
 #file:.smiddy/prompts/phases/05-docs.md
 #file:.smiddy/context/architecture.md
 

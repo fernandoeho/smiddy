@@ -6,6 +6,9 @@
 **Requires:**
 - `.smiddy/context/stack.md` — languages, frameworks, and tooling conventions
 - `.smiddy/governance/standards/index.yml` — project coding standards (if populated)
+- `review.md` in the spec folder — only when returning from a review that requested changes
+
+**Bug fixes:** if the spec's workflow is `bug-fix`, follow `.smiddy/prompts/workflows/bug-fix.md` for the gate and the order of work.
 
 ---
 
@@ -32,6 +35,8 @@ Read in order:
 2. `.smiddy/context/stack.md` — confirm languages, frameworks, and tooling conventions
 3. The interface contracts defined in Phase 02
 4. `.smiddy/governance/standards/index.yml` — if it contains entries, read the full file for any standards relevant to what you are about to write (e.g. if writing API endpoints, read any `api/` standards; if writing tests, read any `testing/` standards)
+
+**Rework:** if `phases.review.status` is `blocked`, read `review.md` and resolve every item under Blocking Issues. Do not start over.
 
 Do not implement anything not covered by the spec. If you discover scope that needs to be added, surface it as an open question rather than implementing speculatively.
 

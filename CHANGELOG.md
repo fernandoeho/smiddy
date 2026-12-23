@@ -1,5 +1,28 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Gate checker, `.smiddy/tools/gates/check_gate.py`, for the mechanical part of each gate and for the pipeline state file.
+- Bug-fix workflow with its own prompt, spec template and gate. The `Workflow` field offered `bug-fix`, but nothing implemented it.
+- Optional knowledge base step for Requirements, Design and Docs, off by default.
+- `--top`, `--no-write` and `--root` in the token report. 0.2.0 listed them, but they were missing.
+- Tests, and CI on Linux, macOS and Windows.
+
+### Changed
+
+- Phase 04 saves its report as `review.md` in the spec folder, so Docs, rework and later sessions can read it.
+- The Copilot adapter installs to `.github/copilot-instructions.md`. Copilot does not load the old `.copilot/instructions.md`.
+- The installer says so when an existing `CLAUDE.md` or Copilot file means Smiddy's instructions were not installed.
+
+### Fixed
+
+- The token report failed in every installed project because it looked for `.smiddy` one folder too low.
+- Token reports are written to `.smiddy/reports/`, as documented.
+- The resume prompt did not cover a phase that is still `pending`, or a return to Build after a review.
+- Old paths in the governance READMEs, and a standards index entry for a file that does not exist.
+
 ## 0.2.0 - 2026-05-07
 
 ### Added
