@@ -12,3 +12,10 @@ Generate a baseline report showing estimated token usage across Smiddy-controlle
 
 ```bash
 python .smiddy/tools/tokens/token_report.py
+```
+
+   Use `--top <n>` to change how many of the largest files are listed, `--no-write` to print the report without saving it, and `--root <path>` to measure another project.
+
+2. Read `.smiddy/reports/token-usage.md` and summarise the total, the largest categories and the largest files.
+3. State clearly that the numbers are estimates, not provider billing.
+4. Do not change any file as part of this step.

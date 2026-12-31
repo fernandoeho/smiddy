@@ -6,12 +6,15 @@
 **Requires:**
 - `.smiddy/context/architecture.md` — to update if structure changed
 - `.smiddy/governance/standards/index.yml` — to update if new standards were flagged in Phase 04
+- `review.md` in the spec folder — the approval decision and standards candidates
+
+**Optional:** if `.smiddy/context/knowledge-base.md` says `Enabled: yes`, follow `.smiddy/prompts/shared/knowledge-base.md`.
 
 ---
 
 ## Gate Check
 
-Before writing any documentation, run the gate at `.smiddy/governance/gates/review-to-docs.md` against the active spec and the Phase 04 review report.
+Before writing any documentation, run the gate at `.smiddy/governance/gates/review-to-docs.md` against the active spec and its `review.md`.
 
 If the gate **passes**: update `.pipeline-state.yml` — set `phases.docs.status` to `in_progress`, `started_at` to today's date, `phases.review.gate_passed` to `true`, and `pipeline.current_phase_name` to `docs`.
 
@@ -66,11 +69,11 @@ If the feature changes how developers set up, run, or configure the project:
 
 ### Step 6 — Write flagged standards
 
-Read the "Standards Candidates" section of the Phase 04 review report.
+Read the "Standards Candidates" section of `review.md`.
 
 If candidates were listed:
 
-For each candidate, draft a standard file following the format in `prompts/setup/standards-discovery.md` (Name, Pattern, Rules, Why, Exceptions). Use the code introduced in this feature as the code example — it is the authoritative implementation of the pattern.
+For each candidate, draft a standard file following the format in `.smiddy/prompts/setup/standards-discovery.md` (Name, Pattern, Rules, Why, Exceptions). Use the code introduced in this feature as the code example — it is the authoritative implementation of the pattern.
 
 Write each standard to `.smiddy/governance/standards/<category>/<standard-name>.md` and add an entry to `.smiddy/governance/standards/index.yml`:
 

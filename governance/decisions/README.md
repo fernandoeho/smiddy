@@ -1,6 +1,6 @@
 # Architecture Decision Records
 
-ADRs live as individual files in `.smiddy/decisions/`. Use `.smiddy/decisions/index.yml` to find ADRs by area without loading every decision.
+ADRs live as individual files in `.smiddy/governance/decisions/`. Use `.smiddy/governance/decisions/index.yml` to find ADRs by area without loading every decision.
 
 The AI agent reads `index.yml` before Phase 02 (Design) and Phase 04 (Review) to identify which ADR files are relevant to the current work.
 
@@ -9,8 +9,8 @@ The AI agent reads `index.yml` before Phase 02 (Design) and Phase 04 (Review) to
 ## How to Add an ADR
 
 1. Determine the next ADR number from `index.yml`.
-2. Create `.smiddy/decisions/ADR-NNN-short-title.md` using the format below.
-3. Add an entry to `.smiddy/decisions/index.yml` with appropriate area tags.
+2. Create `.smiddy/governance/decisions/ADR-NNN-short-title.md` using the format below.
+3. Add an entry to `.smiddy/governance/decisions/index.yml` with appropriate area tags.
 
 When a decision is superseded, do not delete the old file — update its status to `Superseded by ADR-NNN` in both the file and the index.
 
@@ -36,9 +36,3 @@ When a decision is superseded, do not delete the old file — update its status 
 
 [What this enables and what it constrains. Include trade-offs honestly.]
 ```
-
----
-
-## Example
-
-See `ADR-001-example.md` for a worked example of the format.

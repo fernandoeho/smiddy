@@ -21,7 +21,7 @@ Arguments:
 
 Options:
   --claude          Install Claude Code adapter only (.claude/CLAUDE.md)
-  --copilot         Install GitHub Copilot adapter only (.copilot/instructions.md)
+  --copilot         Install GitHub Copilot adapter only (.github/copilot-instructions.md)
   --all             Install both adapters (default when neither flag is given)
   --force           Overwrite existing files
   -h, --help        Show this help message
@@ -35,6 +35,7 @@ EOF
 
 log()  { printf '  \033[32m✓\033[0m %s\n' "$1"; }
 warn() { printf '  \033[33m~\033[0m %s (skipped — use --force to overwrite)\n' "$1"; }
+note() { printf '  \033[33m!\033[0m %s\n' "$1"; }
 err()  { printf '  \033[31m✗\033[0m %s\n' "$1" >&2; }
 
 copy_file() {
@@ -58,7 +59,20 @@ copy_dir() {
   while IFS= read -r -d '' src_file; do
     local relative="${src_file#"$SMIDDY_ROOT/$src_dir/"}"
     copy_file "$src_file" "$dest_dir/$src_dir/$relative"
-  done < <(find "$SMIDDY_ROOT/$src_dir" -type f -print0)
+  done < <(find "$SMIDDY_ROOT/$src_dir" -type f -not -path '*/__pycache__/*' -print0)
+}
+
+# Projects often have their own instructions file already. Skipping it silently
+# would leave Smiddy installed but never loaded.
+copy_adapter() {
+  local src="$1"
+  local dest="$2"
+
+  if [[ -e "$dest" ]] && [[ "$FORCE" == false ]] && ! cmp -s "$src" "$dest"; then
+    note "$dest already exists and was left alone. Merge in the contents of $src, or the assistant won't load Smiddy"
+    return
+  fi
+  copy_file "$src" "$dest"
 }
 
 # ── argument parsing ──────────────────────────────────────────────────────────
@@ -98,13 +112,16 @@ done
 if [[ "$INSTALL_CLAUDE" == true ]]; then
   echo
   echo "── Claude Code adapter ──────────────────────────────────────"
-  copy_file "$SMIDDY_ROOT/.claude/CLAUDE.md" "$TARGET_DIR/.claude/CLAUDE.md"
+  copy_adapter "$SMIDDY_ROOT/.claude/CLAUDE.md" "$TARGET_DIR/.claude/CLAUDE.md"
 fi
 
 if [[ "$INSTALL_COPILOT" == true ]]; then
   echo
   echo "── GitHub Copilot adapter ───────────────────────────────────"
-  copy_file "$SMIDDY_ROOT/.copilot/instructions.md" "$TARGET_DIR/.copilot/instructions.md"
+  copy_adapter "$SMIDDY_ROOT/.github/copilot-instructions.md" "$TARGET_DIR/.github/copilot-instructions.md"
+  if [[ -e "$TARGET_DIR/.copilot/instructions.md" ]]; then
+    note "$TARGET_DIR/.copilot/instructions.md is from an older Smiddy version and is not read by Copilot; you can delete it"
+  fi
 fi
 
 echo

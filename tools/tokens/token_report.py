@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 
+import argparse
 from pathlib import Path
 from datetime import datetime, timezone
 import re
@@ -31,12 +32,8 @@ def scan_files(smiddy_root: Path) -> list[Path]:
     return files
 
 def should_skip(file_path: Path, smiddy_root: Path) -> bool:
-    #Skip files in .smiddy/tools/reports to avoid noise in the report
-    relative_path = file_path.relative_to(smiddy_root.parent)
-    if str(relative_path).startswith("tools/"):
-        return True
-    
-    return False
+    # Tooling, generated reports and CLI run logs are never loaded as context.
+    return file_path.relative_to(smiddy_root).parts[0] in {"tools", "reports", "runs"}
 
 def read_file(file_path: Path) -> str:
     return file_path.read_text(encoding="utf-8")
@@ -125,7 +122,7 @@ def aggregate_by_category(file_stats: list[dict]) -> dict:
 def format_number(value: int) -> str:
     return f"{value:,}"
 
-def generate_markdown_report(file_stats: list[dict], categories: dict) -> str:
+def generate_markdown_report(file_stats: list[dict], categories: dict, top: int = 20) -> str:
     generated_at = datetime.now(timezone.utc).isoformat()
     total_files = len(file_stats)
     total_characters = sum(file["characters"] for file in file_stats)
@@ -142,7 +139,7 @@ def generate_markdown_report(file_stats: list[dict], categories: dict) -> str:
         file_stats,
         key=lambda file: file["estimated_tokens"],
         reverse=True,
-    )[:20]
+    )[:top]
 
     lines = []
 
@@ -245,25 +242,50 @@ def generate_json_report(file_stats: list[dict], categories: dict) -> dict:
         ),
     }
 
-def main():
-    project_root = Path(__file__).parent.parent.parent
+def positive_int(value: str) -> int:
+    number = int(value)
+    if number < 1:
+        raise argparse.ArgumentTypeError("must be 1 or more")
+    return number
+
+def parse_args(argv=None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Estimate the token footprint of a project's .smiddy folder.")
+    parser.add_argument(
+        "--root",
+        type=Path,
+        # Installed at <project>/.smiddy/tools/tokens/token_report.py
+        default=Path(__file__).resolve().parents[3],
+        help="project root containing .smiddy (default: the project this script is installed in)",
+    )
+    parser.add_argument("--top", type=positive_int, default=20, help="number of largest files to list (default: 20)")
+    parser.add_argument("--no-write", action="store_true", help="print the report instead of writing files")
+    return parser.parse_args(argv)
+
+def main(argv=None) -> int:
+    args = parse_args(argv)
+    project_root = args.root.resolve()
     smiddy_root = project_root / ".smiddy"
 
     print("Smiddy Token Usage Report")
     print("=========================")
 
     if not smiddy_root.exists():
-        print("Error: .smiddy directory not found. Please run 'smiddy init' first.")
-        return
-    
+        print(f"Error: no .smiddy directory in {project_root}. Run install.sh first, or pass --root.")
+        return 1
+
     files = scan_files(smiddy_root)
     file_stats = [analyze_file(file_path, project_root) for file_path in files]
     categories = aggregate_by_category(file_stats)
 
-    markdown_report = generate_markdown_report(file_stats, categories)
+    markdown_report = generate_markdown_report(file_stats, categories, args.top)
+
+    if args.no_write:
+        print(markdown_report)
+        return 0
+
     json_report = generate_json_report(file_stats, categories)
 
-    reports_dir = smiddy_root / "tools/tokens/reports"
+    reports_dir = smiddy_root / "reports"
     reports_dir.mkdir(parents=True, exist_ok=True)
 
     markdown_path = reports_dir / "token-usage.md"
@@ -278,6 +300,7 @@ def main():
     print(f"Total estimated tokens: {format_number(total_tokens)}")
     print(f"Wrote report: {markdown_path}")
     print(f"Wrote JSON report: {json_path}")
+    return 0
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

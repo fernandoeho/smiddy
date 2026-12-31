@@ -4,7 +4,7 @@
 **Author:** [name]
 **Created:** [YYYY-MM-DD]
 **Last updated:** [YYYY-MM-DD]
-**Workflow:** [new-feature | bug-fix]
+**Workflow:** new-feature
 **State file:** `.pipeline-state.yml` (created by Phase 01 alongside this file)
 
 ---

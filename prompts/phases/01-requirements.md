@@ -7,6 +7,10 @@
 **Requires:**
 - `.smiddy/context/product.md` — product scope and boundaries
 
+**Optional:** if `.smiddy/context/knowledge-base.md` says `Enabled: yes`, follow `.smiddy/prompts/shared/knowledge-base.md`.
+
+**Bug fixes:** if the request is to fix broken behavior, follow `.smiddy/prompts/workflows/bug-fix.md` instead of the steps below.
+
 ---
 
 ## Instructions
@@ -62,12 +66,13 @@ List anything that cannot be resolved from the available input. Assign an owner 
 
 Create the folder `.smiddy/specs/<yyyy-mm-dd>-<kebab-case-feature-name>/` (using today's date) and copy `.smiddy/specs/_template.md` into it as `<yyyy-mm-dd>-<kebab-case-feature-name>.md`. Fill in every section through "Acceptance Criteria". Leave design sections blank — those are for Phase 02.
 
-Set the spec status to **Draft**.
+Set the spec status to **Draft** and the workflow to **new-feature**.
 
 Create `.pipeline-state.yml` in the same folder with this initial content (substituting today's date):
 
 ```yaml
 spec: <yyyy-mm-dd>-<feature-name>.md
+workflow: new-feature
 created: YYYY-MM-DD
 updated: YYYY-MM-DD
 
